@@ -173,6 +173,26 @@ class TestOutput(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertIn("Лог из потока: 100%", buf.getvalue())
 
+    def test_clear_screen_in_tty(self) -> None:
+        buf = io.StringIO()
+        with patch("sys.stdout", buf), patch("menucraft.output._CLEAR_SCREEN", "\033[2J\033[H"):
+            self.out.clear()
+
+        self.assertEqual(buf.getvalue(), "\033[2J\033[H")
+
+    def test_clear_screen_in_non_tty_ignored(self) -> None:
+        buf = io.StringIO()
+        with patch("sys.stdout", buf), patch("menucraft.output._CLEAR_SCREEN", ""):
+            self.out.clear()
+
+        self.assertEqual(buf.getvalue(), "")
+
+    def test_clear_screen_during_progress_raises(self) -> None:
+        with patch("sys.stdout", io.StringIO()):
+            self.out.progress_start()
+            with self.assertRaisesRegex(OutputError, "Очистка экрана во время запущенного процесса"):
+                self.out.clear()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

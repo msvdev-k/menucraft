@@ -13,6 +13,7 @@ if os.name == "nt":
 
 _IS_TTY = sys.stdout.isatty()
 _CLEAR_LINE = "\033[2K\r" if _IS_TTY else "\r"
+_CLEAR_SCREEN = "\033[2J\033[H" if _IS_TTY else ""
 
 
 class Output:
@@ -105,6 +106,20 @@ class Output:
             bar = f"\r[{progress_line:<20}] {progress:3}%"
             sys.stdout.write(bar)
             sys.stdout.flush()
+
+    def clear(self) -> None:
+        """
+        Очистить экран терминала и переместить курсор в левый верхний угол
+
+        :raises OutputError: Если в данный момент активен индикатор прогресса
+        """
+        with self._lock:
+            if self._is_progress_active:
+                raise OutputError("Очистка экрана во время запущенного процесса запрещена")
+
+            if _CLEAR_SCREEN:
+                sys.stdout.write(_CLEAR_SCREEN)
+                sys.stdout.flush()
 
     @contextmanager
     def progress(self, clear: bool = True) -> Iterator[None]:
