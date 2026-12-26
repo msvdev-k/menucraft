@@ -1,4 +1,5 @@
 from .action import Action
+from .app import CLIApp
 from .exceptions import OutputError
 from .menu import Menu, MenuBar
 from .output import output
@@ -13,4 +14,5 @@ __all__ = [
     "Action",
     "Menu",
     "MenuBar",
+    "CLIApp",
 ]
