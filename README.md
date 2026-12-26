@@ -1,9 +1,5 @@
 # MenuCraft
 
-![Python Version](https://shields.io)
-![License](https://shields.io)
-![Dependencies](https://shields.io)
-
 **MenuCraft** — лёгкий фреймворк на чистом Python для организации интерактивных консольных (CLI) приложений с
 многоуровневыми меню. Архитектура и API библиотеки вдохновлены философией **Qt** (`MenuBar`, `Menu`, `Action`).
 
