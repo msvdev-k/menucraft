@@ -1,3 +1,4 @@
+from .action import Action
 from .exceptions import OutputError
 from .output import output
 from .widgets import FileSizeLabel
@@ -8,4 +9,5 @@ __all__ = [
     "output",
     "OutputError",
     "FileSizeLabel",
+    "Action",
 ]
