@@ -1,0 +1,7 @@
+[project]
+name = "menucraft"
+version = "0.1.0"
+description = "Фреймворк для сборки интерактивных консольных меню"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
