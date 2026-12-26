@@ -31,12 +31,12 @@
 pip install dist/menucraft-2026.12.26-py3-none-any.whl
 ```
 
-### Для разработки (Editable mode)
+### Собрать `.whl` пакет
 
 ```bash
-git clone https://github.com
+git clone https://github.com/msvdev-k/menucraft
 cd menucraft
-pip install -e . --no-build-isolation
+pip wheel . --no-deps --no-build-isolation -w dist/
 ```
 
 ---
